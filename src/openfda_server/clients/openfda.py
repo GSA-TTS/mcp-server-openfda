@@ -81,14 +81,14 @@ def build_search_query(filters: dict[str, Any], raw_search: str | None = None) -
         if start_value or end_value:
             start = start_value or "19000101"
             end = end_value or "29991231"
-            clauses.append(f"{field_name}:[{start}+TO+{end}]")
+            clauses.append(f"{field_name}:[{start} TO {end}]")
 
     if raw_search:
         clauses.append(f"({raw_search})")
 
     if not clauses:
         return None
-    return "+AND+".join(clauses)
+    return " AND ".join(clauses)
 
 
 def build_request_params(
